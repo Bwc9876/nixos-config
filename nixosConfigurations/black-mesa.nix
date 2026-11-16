@@ -234,5 +234,20 @@
         24454
       ];
     }
+    ({pkgs, ...}: {
+      services.llama-cpp = {
+        enable = true;
+        package = pkgs.llama-cpp-rocm;
+        settings = {
+          ctx-size = "32000";
+          flash-attn = "on";
+          cache-type-k = "q8_0";
+          cache-type-v = "q8_0";
+          n-gpu-layers = "64";
+          port = 1167;
+          model = "/nix/persist/models/Qwen3.8-27B-UD-Q3_K_XL.gguf";
+        };
+      };
+    })
   ];
 }
