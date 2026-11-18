@@ -83,9 +83,8 @@
     };
 
     tangled = {
-      url = "git+https://knot1.tangled.sh/did:plc:j5hmlfdrwkvtxm7cjmu7j2is?rev=6e6da663db7793bd394a64c383e92232cd3fda6b";
+      url = "git+https://knot1.tangled.sh/did:plc:j5hmlfdrwkvtxm7cjmu7j2is?ref=v1.20.1";
       inputs = {
-        # TEMP: For aws-lc stuff, next tagged release will probably fix it
         # nixpkgs.follows = "nixpkgs";
         fenix.follows = "fenix";
       };
