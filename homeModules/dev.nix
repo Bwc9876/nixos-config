@@ -62,6 +62,7 @@
           init.defaultBranch = "main";
           advice.addIgnoredFiles = false;
         };
+        ignores = (lib.optional conf.python ".mypy_cache") ++ (lib.optional conf.web "node_modules");
       };
 
       programs.npm = lib.mkIf conf.web {

@@ -39,7 +39,7 @@
 
         lsp = {
           enable = true;
-          formatOnSave = true;
+          formatOnSave = false;
           trouble.enable = true;
           otter-nvim.enable = true;
           nvim-docs-view.enable = true;
@@ -67,7 +67,10 @@
           astro.enable = dev.web;
           astro.format.enable = false;
 
-          python.enable = dev.python;
+          python = {
+            enable = dev.python;
+            format.type = ["ruff"];
+          };
 
           typst.enable = dev.typst;
 
