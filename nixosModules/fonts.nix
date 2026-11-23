@@ -17,6 +17,7 @@
         charis
         maple-mono.NF-CN
         noto-fonts
+        allo-font
       ];
       fontconfig = {
         enable = true;
@@ -25,7 +26,7 @@
             "Chairs SIL"
           ];
           sansSerif = [
-            "Noto Sans"
+            "Allo"
           ];
           monospace = [
             "Maple Mono NF CN"
