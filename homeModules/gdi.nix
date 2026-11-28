@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }: {
   options.cow.gdi = {
@@ -77,6 +76,22 @@
               shadow.color = "#7d0d2d70";
             };
           }
+          {
+            window-rule = {
+              match._props = {
+                app-id = "^firefox";
+                title = "^Picture-in-Picture";
+              };
+              open-floating = true;
+              default-floating-position._props = {
+                x = 32;
+                y = 32;
+                relative-to = "bottom-right";
+              };
+              default-column-width._children = [{fixed = 480;}];
+              default-window-height._children = [{fixed = 270;}];
+            };
+          }
         ];
 
         hotkey-overlay = {
@@ -124,7 +139,7 @@
           focus-workspace = n: {focus-workspace = [n];};
           spawnSh = c: {spawn = ["sh" "-c" c];};
           spawnPlayerctl = act: spawnPkg pkgs.playerctl [act];
-          allowLocked = act: act // {_props.allow-when-locked = true;};
+          # allowLocked = act: act // {_props.allow-when-locked = true;};
           spawnNoct = args: spawnPkg pkgs.noctalia args;
           volume = act: spawnNoct ["msg" "volume-${act}"];
           brightness = act: spawnNoct ["msg" "brightness-${act}"];
