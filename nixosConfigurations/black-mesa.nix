@@ -239,7 +239,8 @@
         enable = true;
         package = pkgs.llama-cpp-rocm;
         settings = {
-          ctx-size = "32000";
+          metrics = true;
+          ctx-size = "64000";
           flash-attn = "on";
           cache-type-k = "q8_0";
           cache-type-v = "q8_0";
