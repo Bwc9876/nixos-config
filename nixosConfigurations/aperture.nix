@@ -102,7 +102,10 @@
         #   dumpcap.enable = true;
         # };
 
-        hardware.framework.enableKmod = false;
+        hardware.framework = {
+          enableKmod = false;
+          laptop13.audioEnhancement.enable = true;
+        };
 
         powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
         hardware.enableRedistributableFirmware = lib.mkDefault true;
