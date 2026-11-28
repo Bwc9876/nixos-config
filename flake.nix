@@ -90,6 +90,14 @@
       };
     };
 
+    albedo = {
+      url = "git+https://tangled.org/did:plc:l7hhzcbqqvpcquau5waryzdu";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
+
     spoon.url = "git+https://knot.bwc9876.dev/did:plc:m64qpmj33xm6r3sf5s44nevd";
   };
 
@@ -121,6 +129,7 @@
             inputs.catppuccin.homeModules.catppuccin
             inputs.wayland-mpris-idle-inhibit.homeModules.default
             inputs.nvf.homeModules.default
+            inputs.albedo.homeModules.default
           ];
           myMods = lib.mapAttrsToList (k: _v: ./homeModules/${k}) (builtins.readDir ./homeModules);
         in
