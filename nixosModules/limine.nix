@@ -13,6 +13,7 @@
 
     boot.loader.limine = {
       enable = true;
+      maxGenerations = 3;
       secureBoot = {
         enable = true;
         autoGenerateKeys = true;
