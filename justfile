@@ -30,6 +30,12 @@ alias s := switch
 switch:
     nh os switch -k --ask .
 
+alias t := test
+
+# t: test a config without adding to bootloader
+test:
+    nh os test -k .
+
 alias c := check
 
 # c:  run all checks for the current system
