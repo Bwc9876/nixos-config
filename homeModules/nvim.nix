@@ -107,6 +107,18 @@
           transparent = false;
         };
 
+        autocmds = [
+          {
+            event = ["InsertLeave"];
+            callback = lib.generators.mkLuaInline ''
+              function()
+                vim.snippet.stop()
+                pcall(function() require("luasnip").unlink_current() end)
+              end
+            '';
+          }
+        ];
+
         autocomplete.blink-cmp = {
           enable = true;
           setupOpts = {
@@ -117,7 +129,10 @@
               auto_insert = true;
             };
             keymap = {
-              preset = "super-tab"; 
+              preset = "default";
+
+              "<Tab>" = ["fallback"];
+              "<S-Tab>" = ["fallback"];
             };
           };
         };
