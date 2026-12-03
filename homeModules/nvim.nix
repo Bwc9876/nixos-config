@@ -112,8 +112,13 @@
             event = ["InsertLeave"];
             callback = lib.generators.mkLuaInline ''
               function()
-                vim.snippet.stop()
-                pcall(function() require("luasnip").unlink_current() end)
+                if vim.snippet.active() then
+                  vim.snippet.stop()
+                end
+                local ok, ls = pcall(require, "luasnip")
+                if ok and ls.get_active_snip() then
+                  ls.unlink_current()
+                end
               end
             '';
           }
@@ -122,7 +127,17 @@
         autocomplete.blink-cmp = {
           enable = true;
           setupOpts = {
-            cmdline.completion.ghost_text.enabled = true;
+            cmdline = {
+              completion = {
+                ghost_text.enabled = true;
+                menu.auto_show = true;
+                list.selection = {
+                  preselect = false;
+                  auto_insert = true;
+                };
+              };
+              keymap.preset = "inherit";
+            };
             completion = {
               trigger.prefetch_on_insert = false;
               list.selection = {
