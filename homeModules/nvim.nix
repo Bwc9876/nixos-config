@@ -123,10 +123,27 @@
           enable = true;
           setupOpts = {
             cmdline.completion.ghost_text.enabled = true;
-            completion.trigger.prefetch_on_insert = false;
-            completion.list.selection = {
-              preselect = false;
-              auto_insert = true;
+            completion = {
+              trigger.prefetch_on_insert = false;
+              list.selection = {
+                preselect = false;
+                auto_insert = true;
+              };
+              menu.draw = {
+                columns = [["kind_icon"] ["label" "label_description"]];
+                components.label = {
+                  text = lib.generators.mkLuaInline ''
+                    function(ctx)
+                      return require("colorful-menu").blink_components_text(ctx)
+                    end
+                  '';
+                  highlight = lib.generators.mkLuaInline ''
+                    function(ctx)
+                      return require("colorful-menu").blink_components_highlight(ctx)
+                    end
+                  '';
+                };
+              };
             };
             keymap = {
               preset = "default";
@@ -240,6 +257,7 @@
           colorizer.enable = true;
           illuminate.enable = true;
           modes-nvim.enable = true;
+          colorful-menu-nvim.enable = true;
         };
 
         opts = {
