@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: {
   options.cow.neovim.enable = lib.mkEnableOption "Neovim + Nvf + Customizations";
@@ -21,7 +20,7 @@
         viAlias = true;
         vimAlias = true;
 
-        bell = "visual"; 
+        bell = "visual";
 
         utility = {
           ccc.enable = true;
@@ -113,15 +112,12 @@
           setupOpts = {
             cmdline.completion.ghost_text.enabled = true;
             completion.trigger.prefetch_on_insert = false;
-            sources = {
-              default = ["minuet"];
-              providers.minuet = {
-                name = "minuet";
-                module = "minuet.blink";
-                async = true;
-                timeout_ms = 5000; # request_timeout * 1000
-                score_offset = 50;
-              };
+            completion.list.selection = {
+              preselect = false;
+              auto_insert = true;
+            };
+            keymap = {
+              preset = "super-tab"; 
             };
           };
         };
@@ -234,32 +230,6 @@
         opts = {
           mouse = "";
           tabstop = 2;
-        };
-
-        extraPlugins.minuet-ai = {
-          package = pkgs.vimPlugins.minuet-ai-nvim;
-          setup = ''
-            require('minuet').setup {
-              provider = 'openai_compatible',
-              n_completions = 1,
-              context_window = 32000,
-              request_timeout = 5,
-              provider_options = {
-                openai_compatible = {
-                  name = 'llama.cpp',
-                  end_point = 'http://localhost:1167/v1/chat/completions',
-                  api_key = 'TERM',
-                  model = 'Qwen3.8-27B',
-                  stream = true,
-                  optional = {
-                    max_tokens = 1024,
-                    temperature = 0.2,
-                    chat_template_kwargs = { enable_thinking = false },
-                  },
-                },
-              },
-            }
-          '';
         };
 
         keymaps = [
