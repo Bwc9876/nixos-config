@@ -275,10 +275,7 @@
           colorful-menu-nvim.enable = true;
         };
 
-        opts = {
-          mouse = "";
-          tabstop = 2;
-        };
+        opts.tabstop = 2;
 
         keymaps = [
           {
