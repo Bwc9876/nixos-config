@@ -40,13 +40,12 @@
 
       services.openssh.hostKeys = lib.mkIf config.cow.ssh-server.enable [
         {
-          bits = 4096;
-          path = "${persistRoot}/secure/ssh_host_rsa_key";
-          type = "rsa";
-        }
-        {
           path = "${persistRoot}/secure/ssh_host_ed25519_key";
           type = "ed25519";
+        }
+        {
+          path = "${persistRoot}/secure/ssh_host_mldsa44-ed25519_key";
+          type = "mldsa44-ed25519";
         }
       ];
 
