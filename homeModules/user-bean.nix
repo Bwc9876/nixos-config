@@ -19,6 +19,11 @@
     pubkey = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       description = "Public key to accept for bean";
+      default = import ../pubkey.nix;
+    };
+    signingPubkey = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      description = "Public key for signing";
       default = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKsVzdJra+x5aEuwTjL1FBOiMh9bftvs8QwsM1xyEbdd";
     };
     social = lib.mkEnableOption "Social apps";
@@ -79,17 +84,16 @@
         settings = {
           user = {
             inherit (conf) name email;
-            signingKey = lib.mkIf (conf.pubkey != null) conf.pubkey;
+            signingKey = lib.mkIf (conf.pubkey != null) (conf.signingPubkey or conf.pubkey);
           };
         };
       };
 
       cow = {
         libraries.enable = true;
-        discord.enable = lib.mkDefault conf.social;
         imperm = {
           keepLibraries = true;
-          keep = lib.mkIf conf.social [".config/Signal" ".config/moonlight-mod" ".config/discord"];
+          keep = lib.mkIf conf.social [".config/Signal"];
         };
         pictures = {
           enable = true;

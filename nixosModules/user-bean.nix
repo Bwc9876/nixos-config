@@ -4,7 +4,6 @@
   pkgs,
   ...
 }: let
-  pubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKsVzdJra+x5aEuwTjL1FBOiMh9bftvs8QwsM1xyEbdd";
   did = "did:plc:x7tlupbnqot7nu6udnffnv4h";
 in {
   options.cow.bean = {
@@ -13,7 +12,7 @@ in {
     pubkey = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       description = "Public Key to Add for Bean";
-      default = pubkey;
+      default = import ../pubkey.nix;
     };
     atproto.did = lib.mkOption {
       type = lib.types.str;

@@ -34,7 +34,6 @@
           #   enable = true;
           #   dev-name = "APERTURE";
           # };
-          albedo.enable = true;
           dev = {
             rust = true;
             nix = true;
