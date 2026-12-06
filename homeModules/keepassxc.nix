@@ -16,6 +16,14 @@
   config = lib.mkIf config.cow.keepassxc.enable {
     cow.imperm.keepCache = [".local/state/keepassxc"];
 
+    services.ssh-agent = {
+      enable = true;
+      askpassword = {
+        enable = true;
+        program = lib.getExe pkgs.lxqt.lxqt-openssh-askpass;
+      };
+    };
+
     wayland.windowManager.niri.settings.spawn-at-startup =
       lib.optionals (config.cow.gdi.enable && config.cow.keepassxc.dbPath != null)
       [
