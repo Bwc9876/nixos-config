@@ -22,6 +22,17 @@
         "keepassxc"
         config.cow.keepassxc.dbPath
       ];
-    home.packages = with pkgs; [keepassxc];
+    home.packages = let
+      keepassxc = pkgs.keepassxc.overrideAttrs (oldAttrs: {
+        patches =
+          (oldAttrs.patches or [])
+          ++ [
+            (pkgs.fetchpatch {
+              url = "https://github.com/keepassxreboot/keepassxc/commit/aa503ea3a7710c1948b9a2bbad557a59c0cfa854.patch?full_index=1";
+              hash = "sha256-6yYtEoWTlzTBywXwwEDtuak52pa8yTBuuDFaSi6ChZg=";
+            })
+          ];
+      });
+    in [keepassxc];
   };
 }
