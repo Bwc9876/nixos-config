@@ -20,8 +20,14 @@
           model = "wtv";
           apiKey = "none";
         };
-        extensions.enabled.mcp = true;
-        extensions.subagents.maxOpenChildren = 8;
+        extensions = {
+          enabled = {
+            rolling = true;
+            mcp = true;
+          };
+          subagents.maxOpenChildren = 8;
+          rolling.contextWindowTokens = "128k";
+        };
         picker.thinking = true;
       };
     };
