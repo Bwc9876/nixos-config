@@ -30,6 +30,7 @@
 
         home-manager.users.bean.cow = {
           bean.social = true;
+          albedo.enable = true;
           # kde-connect = {
           #   enable = true;
           #   dev-name = "APERTURE";
