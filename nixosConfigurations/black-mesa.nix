@@ -237,16 +237,34 @@
     ({pkgs, ...}: {
       services.llama-cpp = {
         enable = true;
-        package = pkgs.llama-cpp-rocm;
+        package = pkgs.llama-cpp-rocm.overrideAttrs (old: {
+          version = "1.1.1";
+          src = pkgs.fetchFromGitHub {
+            owner = "ggml-org";
+            repo = "llama.cpp";
+            tag = "v1.1.1";
+            hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
+          };
+          npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
+          cmakeFlags = old.cmakeFlags ++ ["-DCMAKE_HIP_ARCHITECTURES=gfx1101"];
+        });
         settings = {
           metrics = true;
-          ctx-size = "64000";
+          ctx-size = "128000";
           flash-attn = "on";
           cache-type-k = "q8_0";
           cache-type-v = "q8_0";
-          n-gpu-layers = "64";
+          n-gpu-layers = "99";
+          n-cpu-moe = "24";
           port = 1167;
-          model = "/nix/persist/models/Qwen3.8-27B-UD-Q3_K_XL.gguf";
+          jinja = true;
+          mmproj = "/nix/persist/models/mmproj-Qwen4-35B-A3B-Q8_0.gguf";
+          model = "/nix/persist/models/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf";
+          model-draft = "/nix/persist/models/mtp-Qwen4-35B-A3B-Q8_0.gguf";
+          spec-type = "draft-mtp";
+          spec-draft-n-max = "2";
+          no-reasoning-preserve = true;
+          parallel = "1";
         };
       };
     })
