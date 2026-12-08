@@ -45,6 +45,7 @@
             hostname = conf.domainName;
             invite_code_required = true;
             age_assurance_override = true;
+            disable_account_verification_gate = true;
           };
 
           firehose.crawlers = [
