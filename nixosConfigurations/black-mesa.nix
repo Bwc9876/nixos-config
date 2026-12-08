@@ -237,17 +237,7 @@
     ({pkgs, ...}: {
       services.llama-cpp = {
         enable = true;
-        package = pkgs.llama-cpp-rocm.overrideAttrs (old: {
-          version = "1.1.1";
-          src = pkgs.fetchFromGitHub {
-            owner = "ggml-org";
-            repo = "llama.cpp";
-            tag = "v1.1.1";
-            hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
-          };
-          npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
-          cmakeFlags = old.cmakeFlags ++ ["-DCMAKE_HIP_ARCHITECTURES=gfx1101"];
-        });
+        package = pkgs.llama-cpp-rocm;
         settings = {
           metrics = true;
           ctx-size = "128000";
