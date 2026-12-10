@@ -15,6 +15,7 @@
         enable = true;
         settings = {
           show_startup_tips = false;
+          show_setup_screen = false;
           show_release_notes = false;
           osc8_hyperlinks = true;
         };

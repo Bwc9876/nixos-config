@@ -106,6 +106,10 @@
           laptop13.audioEnhancement.enable = true;
         };
 
+        services.fwupd = {
+          enable = true;
+        };
+
         powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
         hardware.enableRedistributableFirmware = lib.mkDefault true;
         hardware.cpu.intel.updateMicrocode = true;
