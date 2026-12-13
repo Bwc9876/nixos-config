@@ -248,9 +248,10 @@
           n-cpu-moe = "24";
           port = 1167;
           jinja = true;
-          mmproj = "/nix/persist/models/mmproj-Qwen4-35B-A3B-Q8_0.gguf";
-          model = "/nix/persist/models/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf";
-          model-draft = "/nix/persist/models/mtp-Qwen4-35B-A3B-Q8_0.gguf";
+          # mmproj = "/nix/persist/models/mmproj-Qwen4-35B-A3B-Q8_0.gguf";
+          # model = "/nix/persist/models/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf";
+          # model-draft = "/nix/persist/models/mtp-Qwen4-35B-A3B-Q8_0.gguf";
+          models-dir = "/nix/persist/models";
           spec-type = "draft-mtp";
           spec-draft-n-max = "2";
           no-reasoning-preserve = true;
