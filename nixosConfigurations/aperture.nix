@@ -42,6 +42,7 @@
             web = true;
             mc = true;
             incus = true;
+            android = true;
           };
         };
 

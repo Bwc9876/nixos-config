@@ -85,6 +85,8 @@
           csharp.enable = dev.dotnet;
 
           haskell.enable = dev.haskell;
+
+          kotlin.enable = dev.android;
         };
 
         visuals = {

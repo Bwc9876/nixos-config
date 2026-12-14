@@ -19,6 +19,7 @@
     mc = lib.mkEnableOption "Minecraft modpack stuff";
     godot = lib.mkEnableOption "Game dev with Godot";
     incus = lib.mkEnableOption "Incus CLI";
+    android = lib.mkEnableOption "Android Studio and friends";
   };
 
   config = let
@@ -52,7 +53,8 @@
         ++ (lib.optionals conf.web [
           ".npm"
           ".pnpm"
-        ]);
+        ])
+        ++ (lib.optionals conf.android [".android" ".gradle" ".local/share/Google" ".config/Google" "Android"]);
 
       cow.jj.enable = lib.mkDefault true;
 
@@ -127,6 +129,9 @@
           typst
           typstyle
         ])
-        ++ (lib.optional conf.cutter (cutter.withPlugins (p: with p; [rz-ghidra]))) ++ (lib.optional conf.incus incus);
+        ++ (lib.optional conf.cutter (cutter.withPlugins (p: with p; [rz-ghidra])))
+        ++ (lib.optional conf.incus incus)
+        ++ (lib.optional conf.android android-tools)
+        ++ (lib.optional (conf.android && config.cow.gdi.enable) (android-studio.override {tiling_wm = true;}));
     };
 }
