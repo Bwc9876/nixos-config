@@ -1,0 +1,13 @@
+name = "Particular ✨ Reforged"
+filename = "particular-1.21.1-NeoForge-1.6.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/pYFUU6cq/versions/uxteaTuj/particular-1.21.1-NeoForge-1.6.3.jar"
+hash-format = "sha512"
+hash = "60b112536c1805fc489ccbe26cc8b7fe9f760149cbb013dd4168f61c185c2c28feef8e1dec6b4d2c3740a3906fe0c49e9bf7cc7cc00f33ad0b2f262953c24f25"
+
+[update]
+[update.modrinth]
+mod-id = "pYFUU6cq"
+version = "uxteaTuj"

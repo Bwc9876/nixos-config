@@ -186,6 +186,22 @@
     "flake-compat_2": {
       "flake": false,
       "locked": {
+        "lastModified": 1747046372,
+        "narHash": "sha256-CIVLLkVgvHYbgI2UpXvIIBJ12HWgX+fjA8Xf8PUmqCY=",
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "9100a0f413b0c601e0533d1d94ffd501ce2e7885",
+        "type": "github"
+      },
+      "original": {
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-compat_3": {
+      "flake": false,
+      "locked": {
         "lastModified": 1751685974,
         "narHash": "sha256-NKw96t+BgHIYzHUjkTK95FqYRVKB8DHpVhefWSz/kTw=",
         "rev": "549f2762aebeff29a2e5ece7a7dc0f955281a1d1",
@@ -220,7 +236,7 @@
     },
     "flake-utils": {
       "inputs": {
-        "systems": "systems"
+        "systems": "systems_2"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -491,6 +507,29 @@
         "type": "github"
       }
     },
+    "nix-minecraft": {
+      "inputs": {
+        "flake-compat": "flake-compat_2",
+        "nixpkgs": [
+          "packwiz-mc-nix",
+          "nixpkgs"
+        ],
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1797569756,
+        "narHash": "sha256-J/EsVbr2hJtXeGSdgayG2XBUaSf4vYfZcl+h92ATVxg=",
+        "ref": "refs/heads/master",
+        "rev": "7f650b0abd7be36eeee3351e9b6737e982a0615a",
+        "revCount": 1304,
+        "type": "git",
+        "url": "https://github.com/Infinidoge/nix-minecraft.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/Infinidoge/nix-minecraft.git"
+      }
+    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": [
@@ -581,6 +620,27 @@
         "type": "github"
       }
     },
+    "packwiz-mc-nix": {
+      "inputs": {
+        "nix-minecraft": "nix-minecraft",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797825594,
+        "narHash": "sha256-qGeVYnTwH2RA8e6P+wutV7hCNP8qhE0MTsPoYR6GJlE=",
+        "ref": "refs/heads/main",
+        "rev": "0524cf4789c998c0f49d9d055fce8143f60ef89f",
+        "revCount": 15,
+        "type": "git",
+        "url": "https://tangled.org/did:plc:jtn4dyglrgvd7oj3g3igbiok"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://tangled.org/did:plc:jtn4dyglrgvd7oj3g3igbiok"
+      }
+    },
     "root": {
       "inputs": {
         "bingus": "bingus",
@@ -596,6 +656,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "nvf": "nvf",
+        "packwiz-mc-nix": "packwiz-mc-nix",
         "spoon": "spoon",
         "tangled": "tangled",
         "wayland-mpris-idle-inhibit": "wayland-mpris-idle-inhibit"
@@ -698,13 +759,28 @@
         "type": "github"
       }
     },
+    "systems_2": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
     "tangled": {
       "inputs": {
         "fenix": [
           "fenix"
         ],
         "fetch-tangled": "fetch-tangled",
-        "flake-compat": "flake-compat_2",
+        "flake-compat": "flake-compat_3",
         "gomod2nix": "gomod2nix",
         "hydrant": "hydrant",
         "hydrant-dev": "hydrant-dev",

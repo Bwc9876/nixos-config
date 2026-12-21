@@ -91,6 +91,11 @@
     };
 
     spoon.url = "git+https://knot.bwc9876.dev/did:plc:m64qpmj33xm6r3sf5s44nevd";
+
+    packwiz-mc-nix = {
+      url = "git+https://tangled.org/did:plc:jtn4dyglrgvd7oj3g3igbiok";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
@@ -137,6 +142,7 @@
             inputs.tangled.nixosModules.knot-rs
             inputs.tangled.nixosModules.spindle
             inputs.bootvine.nixosModules.default
+            inputs.packwiz-mc-nix.nixosModules.default
           ];
           myMods = lib.mapAttrsToList (k: v: ./nixosModules/${k}) (builtins.readDir ./nixosModules);
         in

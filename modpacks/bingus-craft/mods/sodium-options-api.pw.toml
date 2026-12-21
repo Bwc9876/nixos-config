@@ -1,0 +1,13 @@
+name = "Sodium Options API"
+filename = "sodium_options_api-2.0.0+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Es5v4eyq/versions/EAPDyOJZ/sodium_options_api-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "0000f7b7bd5d27cfa8ea36929fc60aeb570e80c271a2d485f1bcfd5624197f42b65a25962fda52e59d30d0dd0273caecbd053b9ee3fc63193bc70279743d7fe9"
+
+[update]
+[update.modrinth]
+mod-id = "Es5v4eyq"
+version = "EAPDyOJZ"

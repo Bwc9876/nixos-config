@@ -1,0 +1,6 @@
+result
+flake.nix
+flake.lock
+.jj
+.git
+*.qcow2

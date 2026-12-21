@@ -1,0 +1,13 @@
+name = "Bingus Craft"
+author = "Bwc9876"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "20b7700c41e3772632ce3255fee0d447e475e352ad3ce2f341dc47edfd23d21b"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"

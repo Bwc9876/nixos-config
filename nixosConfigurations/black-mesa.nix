@@ -160,6 +160,11 @@
             acmeRoot = null; # DNS
             useACMEHost = "tranquil.bwc9876.dev";
           };
+          virtualHosts."mc.bwc9876.dev" = {
+            addSSL = true;
+            acmeRoot = null; # DNS
+            useACMEHost = "bwc9876.dev";
+          };
           # virtualHosts."spindle.bwc9876.dev" = {
           #   addSSL = true;
           #   acmeRoot = null; # DNS
@@ -219,21 +224,66 @@
         # port 5000
       };
     }
-    {
-      virtualisation.podman.enable = true;
+    ({pkgs, ...}: {
       cow.imperm.keep = [
-        "/var/lib/containers"
+        "/var/lib/packwiz-mc-server"
       ];
-      spoon.mc-srv.cobblemon = {
-        enable = false;
-        autoStart = true;
-        hostPort = 25565;
-        extraPorts = ["24454:24454/udp"];
+
+      packwiz-mc-servers = let
+        bwc9876 = "a2bdc573-ed12-4b8d-abbe-0c8e00b37377";
+      in {
+        enable = true;
+        eula = true;
+        serve = {
+          enable = true;
+          hostname = "mc.bwc9876.dev";
+          publicUrl = "https://mc.bwc9876.dev";
+        };
+        jvmArgs = [
+          "-Xms8G"
+          "-Xmx8G"
+          "-XX:+UseZGC"
+          "-XX:+ZGenerational"
+          "-XX:+AlwaysPreTouch"
+          "-XX:+DisableExplicitGC"
+        ];
+        whitelist = {inherit bwc9876;};
+        operators.bwc9876 = {
+          uuid = bwc9876;
+          level = 4;
+          bypassesPlayerLimit = true;
+        };
+        servers.bingus-craft = let
+          players = {
+            "Kevin1242" = "22c918c0-6fb4-4ed0-bba6-805ce4ea062a";
+            "JSpoonbaker" = "919ad2a0-4a65-48d0-a88e-00e399a0618e";
+            "JESTERD3Y" = "923e3ecd-b948-45e9-806f-484342d4539f";
+            "livpooped" = "d09f2397-2e91-4f5e-8271-023aad3d4667";
+            "__Tuesday__" = "4ff28657-649d-4206-8c7e-7ebbb9d4ca03";
+            "NotBurningGinger" = "36003456-32af-4264-9f2a-37d91cb738fa";
+          };
+        in {
+          displayName = "Bingus Craft";
+          package = pkgs.bingus-craft;
+          port = 25565;
+          icon.path = ../res/pictures/bingus-craft.webp;
+          whitelist = players;
+          openFirewall = true;
+          operators =
+            builtins.mapAttrs (_k: uuid: {
+              inherit uuid;
+              level = 2;
+            })
+            players;
+          serverProperties = {
+            allow-flight = true;
+            motd = "Bingus!!";
+            difficulty = "normal";
+            spawn-protection = 0;
+          };
+        };
       };
-      networking.firewall.allowedUDPPorts = [
-        24454
-      ];
-    }
+    })
     ({pkgs, ...}: {
       services.llama-cpp = {
         enable = true;
