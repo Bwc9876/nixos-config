@@ -1,6 +1,14 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/astralbot-server.toml"
+hash = "2bc87058f9e0e7d65ea868263c71420ce0b09d0af2ad5d65a939faaa0bc1376c"
+
+[[files]]
+file = "config/astralbot-text.toml"
+hash = "fbd6ef70168f5633a3082baae83228125edcb9795d515d20835fdc31f75b7e89"
+
+[[files]]
 file = "mods/addonslib.pw.toml"
 hash = "487344fb90cd5c294e8b6e8922ce7cfd436d78b1b8880b5029046aa419d5d277"
 metafile = true
@@ -16,6 +24,11 @@ hash = "11eed2094156213103dbfe16b46335355a009732eb5ea54ad8e75050ad0a6e36"
 metafile = true
 
 [[files]]
+file = "mods/aether.pw.toml"
+hash = "cc3f6e6e8f1838d16e47cce9241e32176279673efb1438ff4451ccffa9579b14"
+metafile = true
+
+[[files]]
 file = "mods/ambient-environment.pw.toml"
 hash = "92a2077fb3d27df20550d579d14c43b1feaa605796b217efb7a9d4bdd727f3bf"
 metafile = true
@@ -23,6 +36,11 @@ metafile = true
 [[files]]
 file = "mods/appleskin.pw.toml"
 hash = "716d930feff599bf9ce732e05979fbae8025dc8a3c13ccf4f1cb207a70883bc6"
+metafile = true
+
+[[files]]
+file = "mods/astralbot.pw.toml"
+hash = "9d0d3764ea64dfb1bbd0bf01b50aa2a56aebf793bbe63ae3d89838f59be26977"
 metafile = true
 
 [[files]]
@@ -123,6 +141,11 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
+metafile = true
+
+[[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "52be2f8af37fa9a10f817b3a676e56c9cdf33a3632048d8e922312878244b794"
 metafile = true
 
 [[files]]
@@ -231,6 +254,11 @@ hash = "c5e7e0a3de03c138f587fc56dca70013978677e0cde2ad19024dc798178a49bd"
 metafile = true
 
 [[files]]
+file = "mods/owo-lib.pw.toml"
+hash = "6514f98b34602b789fc2dbcafe7a67468d1c94d74965a0142a79b7ab23628a9a"
+metafile = true
+
+[[files]]
 file = "mods/particular-reforged.pw.toml"
 hash = "4747b05f0439acbadb6d8c707a2dd6b5f3fb3de5da0eab3631f3a3726dae7f50"
 metafile = true
@@ -298,6 +326,16 @@ metafile = true
 [[files]]
 file = "mods/sodiumleafculling.pw.toml"
 hash = "e0dd44563f8a60fe2f0ede71d7e9f670d943e9e5182211a97ff8a4ed3cc96aa5"
+metafile = true
+
+[[files]]
+file = "mods/spawn-mod.pw.toml"
+hash = "51421cfbef7ed7f78ffb7925cfd3e713a8beb8bbd174975b9b745c1e0cc083b2"
+metafile = true
+
+[[files]]
+file = "mods/teallib.pw.toml"
+hash = "99f89e803723e4684bff03fe6bf7c1dae431e198ed50ef06f624d0d6397568ab"
 metafile = true
 
 [[files]]

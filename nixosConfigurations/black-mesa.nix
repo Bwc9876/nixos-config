@@ -229,7 +229,7 @@
         "/var/lib/packwiz-mc-server"
       ];
 
-      packwiz-mc-servers = let
+      services.packwiz-mc-servers = let
         bwc9876 = "a2bdc573-ed12-4b8d-abbe-0c8e00b37377";
       in {
         enable = true;
@@ -256,6 +256,7 @@
         servers.bingus-craft = let
           players = {
             "Kevin1242" = "22c918c0-6fb4-4ed0-bba6-805ce4ea062a";
+            "Frieren1242" = "be370f1d-d9eb-4364-affd-dc28d334ce65";
             "JSpoonbaker" = "919ad2a0-4a65-48d0-a88e-00e399a0618e";
             "JESTERD3Y" = "923e3ecd-b948-45e9-806f-484342d4539f";
             "livpooped" = "d09f2397-2e91-4f5e-8271-023aad3d4667";
@@ -268,6 +269,7 @@
           port = 25565;
           icon.path = ../res/pictures/bingus-craft.webp;
           whitelist = players;
+          envFile = "/nix/persist/secure/bingus-craft.env";
           openFirewall = true;
           operators =
             builtins.mapAttrs (_k: uuid: {
@@ -276,6 +278,7 @@
             })
             players;
           serverProperties = {
+            enable-command-block = true;
             allow-flight = true;
             motd = "Bingus!!";
             difficulty = "normal";

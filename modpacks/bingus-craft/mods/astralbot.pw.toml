@@ -1,0 +1,13 @@
+name = "AstralBot"
+filename = "astralbot-neoforge-1.21.1-1.5.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/NE7Gptcf/versions/lcjxQ0IX/astralbot-neoforge-1.21.1-1.5.5.jar"
+hash-format = "sha512"
+hash = "d457c7bad0e30a8f5706048317d2f61beea6299b069698c50111862e9b4cb3fcc7b85e5e6effc27d58d0f6de9b611a6b1bd52891d29962c15f107f7c040fb3f2"
+
+[update]
+[update.modrinth]
+mod-id = "NE7Gptcf"
+version = "lcjxQ0IX"
