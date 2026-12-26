@@ -28,6 +28,7 @@
         ];
         boot.kernelModules = ["kvm-amd"];
         boot.extraModulePackages = [];
+        boot.binfmt.emulatedSystems = ["aarch64-linux"];
 
         hardware.enableRedistributableFirmware = true;
 

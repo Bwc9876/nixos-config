@@ -18,6 +18,10 @@
           })
         ];
 
+        environment.systemPackages = with pkgs; [
+          wol
+        ];
+
         system.stateVersion = "25.05";
         networking.hostName = "mann-co";
 
@@ -26,6 +30,7 @@
         cow = {
           base = {
             enable = true;
+            boot = false;
             linux-latest = false;
           };
           bean = {
