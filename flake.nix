@@ -83,7 +83,7 @@
     };
 
     tangled = {
-      url = "git+https://knot1.tangled.sh/did:plc:j5hmlfdrwkvtxm7cjmu7j2is?ref=v1.20.2";
+      url = "git+https://knot1.tangled.sh/did:plc:j5hmlfdrwkvtxm7cjmu7j2is?ref=knot-v1.21.0";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         fenix.follows = "fenix";
