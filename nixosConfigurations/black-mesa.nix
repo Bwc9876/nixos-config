@@ -288,29 +288,29 @@
       };
     })
     ({pkgs, ...}: {
-      services.llama-cpp = {
-        enable = true;
-        package = pkgs.llama-cpp-rocm;
-        settings = {
-          metrics = true;
-          ctx-size = "128000";
-          flash-attn = "on";
-          cache-type-k = "q8_0";
-          cache-type-v = "q8_0";
-          n-gpu-layers = "99";
-          n-cpu-moe = "24";
-          port = 1167;
-          jinja = true;
-          # mmproj = "/nix/persist/models/mmproj-Qwen4-35B-A3B-Q8_0.gguf";
-          # model = "/nix/persist/models/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf";
-          # model-draft = "/nix/persist/models/mtp-Qwen4-35B-A3B-Q8_0.gguf";
-          models-dir = "/nix/persist/models";
-          spec-type = "draft-mtp";
-          spec-draft-n-max = "2";
-          no-reasoning-preserve = true;
-          parallel = "1";
-        };
-      };
+      # services.llama-cpp = {
+      #   enable = true;
+      #   package = pkgs.llama-cpp-rocm;
+      #   settings = {
+      #     metrics = true;
+      #     ctx-size = "128000";
+      #     flash-attn = "on";
+      #     cache-type-k = "q8_0";
+      #     cache-type-v = "q8_0";
+      #     n-gpu-layers = "99";
+      #     n-cpu-moe = "24";
+      #     port = 1167;
+      #     jinja = true;
+      #     # mmproj = "/nix/persist/models/mmproj-Qwen4-35B-A3B-Q8_0.gguf";
+      #     # model = "/nix/persist/models/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf";
+      #     # model-draft = "/nix/persist/models/mtp-Qwen4-35B-A3B-Q8_0.gguf";
+      #     models-dir = "/nix/persist/models";
+      #     spec-type = "draft-mtp";
+      #     spec-draft-n-max = "2";
+      #     no-reasoning-preserve = true;
+      #     parallel = "1";
+      #   };
+      # };
     })
   ];
 }
