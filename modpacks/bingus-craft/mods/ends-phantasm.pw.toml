@@ -1,0 +1,13 @@
+name = "End's Phantasm"
+filename = "phantasm-neoforge-1.21.1-1.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/JGfljjtd/versions/K0cceB1i/phantasm-neoforge-1.21.1-1.4.jar"
+hash-format = "sha512"
+hash = "6171e2782a28b41efceb9c4773d6847c58b079f9fb42be864ed41f968f36bd08d79df8ef5cb38a181bd14c3864adc6b8ce05d5eb483755ea7870efd097371428"
+
+[update]
+[update.modrinth]
+mod-id = "JGfljjtd"
+version = "K0cceB1i"
