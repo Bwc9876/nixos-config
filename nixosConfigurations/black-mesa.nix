@@ -270,7 +270,9 @@
           port = 25565;
           icon.path = ../res/pictures/bingus-craft.webp;
           whitelist = players;
-          envFile = "/nix/persist/secure/bingus-craft.env";
+          privateFiles = {
+            "config/dissonance-server.toml" = "/nix/persist/secure/dissonance-bingus-craft.toml";
+          };
           openFirewall = true;
           operators =
             builtins.mapAttrs (_k: uuid: {

@@ -1,14 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/astralbot-server.toml"
-hash = "2bc87058f9e0e7d65ea868263c71420ce0b09d0af2ad5d65a939faaa0bc1376c"
-
-[[files]]
-file = "config/astralbot-text.toml"
-hash = "fbd6ef70168f5633a3082baae83228125edcb9795d515d20835fdc31f75b7e89"
-
-[[files]]
 file = "mods/addonslib.pw.toml"
 hash = "487344fb90cd5c294e8b6e8922ce7cfd436d78b1b8880b5029046aa419d5d277"
 metafile = true
@@ -89,11 +81,6 @@ hash = "0ba51cb8b71bfbc475483ae0d1e91f2a18c568f4c806ff27d0cbda2a54e893c9"
 metafile = true
 
 [[files]]
-file = "mods/astralbot.pw.toml"
-hash = "9d0d3764ea64dfb1bbd0bf01b50aa2a56aebf793bbe63ae3d89838f59be26977"
-metafile = true
-
-[[files]]
 file = "mods/athena-ctm.pw.toml"
 hash = "3434f9ec77694349b7b83e79ef179be25c8eeae83049a75d154098edb5a19889"
 metafile = true
@@ -156,6 +143,11 @@ metafile = true
 [[files]]
 file = "mods/deep-aether.pw.toml"
 hash = "e3211d7d54a7203a183ed3b453be5dd52d27f389dbef26dd7e769f20e1dea81f"
+metafile = true
+
+[[files]]
+file = "mods/dissonance.pw.toml"
+hash = "888a4dd6ef1b51baa4a4aae55e2ccbf7ab655854529d77bee5eaba4d8a857785"
 metafile = true
 
 [[files]]
