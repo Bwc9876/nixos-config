@@ -1,0 +1,13 @@
+name = "Pym"
+filename = "pym-0.8.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/UcroN4fZ/versions/EIED8zlc/pym-0.8.7.jar"
+hash-format = "sha512"
+hash = "cff30bfff46b58b332cab26873e833965938ac971d64c1b9c5dd7b8f8bcaa903580457a8ea21d34ea7ea8f74a31f6762ece39438c003dfaf7df2ef7a28bfc715"
+
+[update]
+[update.modrinth]
+mod-id = "UcroN4fZ"
+version = "EIED8zlc"

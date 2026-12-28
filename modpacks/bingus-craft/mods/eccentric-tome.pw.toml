@@ -1,0 +1,13 @@
+name = "Eccentric Tome"
+filename = "eccentrictome-1.21.1-NeoForge-2.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZtdULK5c/versions/ltm3Sl0j/eccentrictome-1.21.1-NeoForge-2.0.0.jar"
+hash-format = "sha512"
+hash = "a30ff5699bb8680ee13999b51938d7cbebc552267414de9c227a1348ce1b9412fc96840f67c559953006598812216991c1a9e45bdc6fb8cfc92fb97fabac256e"
+
+[update]
+[update.modrinth]
+mod-id = "ZtdULK5c"
+version = "ltm3Sl0j"

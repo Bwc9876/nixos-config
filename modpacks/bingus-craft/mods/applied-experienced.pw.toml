@@ -1,0 +1,13 @@
+name = "Applied Experienced"
+filename = "applied-experienced-1.21.1-1.4.1-build-17.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yKwUnZCV/versions/Vel2CbEj/applied-experienced-1.21.1-1.4.1-build-17.jar"
+hash-format = "sha512"
+hash = "c95e30a70927700e10ac9042203d3ccbfaab96df0768007d616464d0edabcdcbb4a0e41f33b856c9c5c6bc04413e442c6d04414d9f95ae666e5283d4b239c434"
+
+[update]
+[update.modrinth]
+mod-id = "yKwUnZCV"
+version = "Vel2CbEj"

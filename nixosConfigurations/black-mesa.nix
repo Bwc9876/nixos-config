@@ -266,6 +266,7 @@
           };
         in {
           displayName = "Bingus Craft";
+          saveName = "world-2";
           package = pkgs.bingus-craft;
           port = 25565;
           icon.path = ../res/pictures/bingus-craft.webp;
