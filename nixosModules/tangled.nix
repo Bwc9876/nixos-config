@@ -101,11 +101,11 @@
       (lib.mkIf conf.knot.enable {
         ${conf.knot.hostname}.locations = {
           "/" = {
-            proxyPass = "http://localhost:5555";
+            proxyPass = "http://127.0.0.1:5555";
             recommendedProxySettings = true;
           };
           "/xrpc/com.atproto.sync.subscribeRepos" = {
-            proxyPass = "http://localhost:5555";
+            proxyPass = "http://127.0.0.1:5555";
             proxyWebsockets = true;
             recommendedProxySettings = true;
           };
